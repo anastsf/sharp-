@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suhan Anastasia</title>
+<style>
+  /* ===== ПЕРЕМЕННЫЕ И СБРОС ===== */
+  :root {
+    --bg: #f7f5f0;
+    --card: #ffffff;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --accent: #d97706;      /* тёплый янтарный акцент */
+    --accent-2: #0f766e;    /* глубокий бирюзовый */
+    --border: #e5e7eb;
+    --radius: 18px;
+    --shadow: 0 10px 30px rgba(0,0,0,.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ===== ШАПКА / HERO ===== */
+  .hero {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 64px 24px 40px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+
+  .hero .subtitle {
+    font-size: 1.15rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .hero p {
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 24px;
+  }
+
+  .hero-links { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: .95rem;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-ghost { border: 1.5px solid var(--ink); }
+
+  /* ===== ФОТО ===== */
+  .photo-wrap {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 6px solid #fff;
+    box-shadow: var(--shadow);
+    background: linear-gradient(135deg, #fbbf24, #0f766e);
+  }
+  .photo-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+
+    display: block;
+  }
+
+  /* ===== СЕКЦИИ ===== */
+  section { max-width: 1080px; margin: 0 auto; padding: 40px 24px; }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 12px;
+  }
+  .section-head h2 {
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .section-head .tag {
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--muted);
+  }
+
+  /* ===== СЕТКА КАРТОЧЕК ПРОЕКТОВ ===== */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform .18s, box-shadow .18s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 5px;
+    background: linear-gradient(var(--accent), var(--accent-2));
+    opacity: 0;
+    transition: opacity .18s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,.10);
+  }
+  .card:hover::before { opacity: 1; }
+
+  .card .kind {
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--accent);
+  }
+  .card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .card p {
+    font-size: .9rem;
+    color: var(--muted);
+    flex-grow: 1;
+  }
+  .card .more {
+    font-weight: 600;
+    font-size: .9rem;
+    color: var(--accent-2);
+    align-self: flex-start;
+  }
+
+  /* ===== БЛОК "НАВЫКИ" / ТЕГИ ===== */
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--border);
+    font-size: .88rem;
+    font-weight: 500;
+  }
+  .chip.accent { background: #fef3c7; border-color: #fde68a; color: #92400e; }
+
+  /* ===== ФУТЕР ===== */
+  footer {
+    max-width: 1080px;
+    margin: 40px auto 0;
+    padding: 32px 24px 48px;
+    border-top: 2px solid var(--border);
+    color: var(--muted);
+    font-size: .9rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* ===== АДАПТИВ ===== */
+  @media (max-width: 760px) {
+    .hero {
+      grid-template-columns: 1fr;
+      text-align: center;
+      padding-top: 40px;
+    }
+    .photo-wrap {
+      max-width: 220px;
+      margin: 0 auto;
+      order: -1;
+    }
+    .hero-links { justify-content: center; }
+    .hero p { margin-left: auto; margin-right: auto; }
+    .section-head { flex-direction: column; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div>
+     
+      <h1>Suhan Anastasia</h1>
+   
+    </div>
+    <div class="photo-wrap">
+        <img src="me.jpg" alt="Моё фото">
+      <img src="photo.jpg" alt="Моё фото">
+    </div>
+  </header>
+
+  <!-- ================= Coursework ================= -->
+  <section id="projects">
+    <div class="section-head">
+      <h2>Coursework</h2>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="bpmn.html">
+        <span class="kind">Coursework</span>
+        <h3>BPMN</h3>
+        <p>map out, analyze, improve and automate business processes from start to finish</p>
+        <span class="more">Open →</span>
+      </a>
+
+      <a class="card" href="fnf.html">
+        <span class="kind">Coursework</span>
+        <h3>Functional and non-functional diagrams</h3>
+        <p>help teams visualize what a system does and how well it runs before or during building it</p>
+        <span class="more">Open →</span>
+      </a>
+
+      <a class="card" href="use.html">
+        <span class="kind">Coursework</span>
+        <h3>Use case</h3>
+        <p>to show a high-level view of how users or external systems interact with a system to achieve specific goals</p>
+        <span class="more">Open →</span>
+      </a>
+
+      <a class="card" href="act.html">
+        <span class="kind">Coursework</span>
+        <h3>Activity diagram</h3>
+        <p>to map out step-by-step workflows, logic and system behavior</p>
+        <span class="more">Open →</span>
+      </a>
+
+ <a class="card" href="con.html">
+        <span class="kind">Coursework</span>
+        <h3>Conceptual diagram</h3>
+        <p>visually shows the big picture and how key ideas, parts or processes connect</p>
+        <span class="more">Open →</span>
+      </a>
+
+ <a class="card" href="sm.html">
+        <span class="kind">Coursework</span>
+        <h3>State machine diagram</h3>
+        <p>shows how an object or system changes from one state to another in response to events</p>
+        <span class="more">Open →</span>
+      </a>
+
+ <a class="card" href="state.html">
+        <span class="kind">Coursework</span>
+        <h3>State diagram</h3>
+        <p>maps out how an object or system changes its state over time in response to events</p>
+        <span class="more">Open →</span>
+      </a>
+
+ <a class="card" href="design.html">
+        <span class="kind">Coursework</span>
+        <h3>Design class diagram</h3>
+        <p> maps out the static structure of software by showing classes, their attributes, methods and relationships</p>
+        <span class="more">Open →</span>
+      </a>
+
+ <a class="card" href="data.html">
+        <span class="kind">Coursework</span>
+        <h3>Data modeling</h3>
+        <p>designing the database structure</p>
+        <span class="more">Open →</span>
+      </a>
+
+ <a class="card" href="development.html">
+        <span class="kind">Coursework</span>
+        <h3>Development of a code template</h3>
+        <p>examines the process of designing software components</p>
+        <span class="more">Open →</span>
+      </a>
+
+ <a class="card" href="test.html">
+        <span class="kind">Coursework</span>
+        <h3>Testing</h3>
+        <p>smoke test and critical path test</p>
+        <span class="more">Open →</span>
+      </a>
+
+ <a class="card" href="codedev.html">
+        <span class="kind">Coursework</span>
+        <h3>Code</h3>
+        <p>C++</p>
+        <span class="more">Open →</span>
+      </a>
+
+ <a class="card" href="coursework.html">
+        <span class="kind">Coursework</span>
+        <h3>Whole document</h3>
+<p>whole coursework</p>
+        <span class="more">Open →</span>
+      </a>
+
+    </div>
+  </section>
+
+
+  <!-- ================= Information systems engineering ================= -->
+  <section id="projects">
+    <div class="section-head">
+      <h2>Information systems engineering</h2>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="lab1.html">
+        <span class="kind">Lab 1</span>
+        <h3>DEVELOPMENT OF A USE CASE DIAGRAM FOR A MOTOR DEPOT</h3>
+        <span class="more">Open →</span>
+      </a>
+
+      <a class="card" href="lab2.html">
+        <span class="kind">Lab 2</span>
+        <h3>DEVELOPMENT OF A SEQUENCE DIAGRAM FOR A MOTOR DEPOT</h3>
+        <span class="more">Open →</span>
+      </a>
+
+      <a class="card" href="lab3.html">
+        <span class="kind">Lab 3</span>
+        <h3>DEVELOPING OF A FINITE STATE MACHINE DIAGRAM FOR A
+MOTOR DEPOT</h3>
+        <span class="more">Open →</span>
+      </a>
+
+      <a class="card" href="lab4.html">
+        <span class="kind">Lab 4</span>
+        <h3>DEVELOPING AN ACTIVITY DIAGRAM FOR A MOTOR DEPOT</h3>
+        <span class="more">Open →</span>
+      </a>
+
+ <a class="card" href="lab5.html">
+        <span class="kind">Lab 5</span>
+        <h3>DEVELOPING OF A COMMUNICATION DIAGRAM FOR A MOTOR
+DEPOT</h3>
+        <span class="more">Open →</span>
+      </a>
+
+ <a class="card" href="lab6.html">
+        <span class="kind">Lab 6</span>
+        <h3>DEVELOPING OF A CLASS DIAGRAM FOR A MOTOR DEPOT</h3>
+        <span class="more">Open →</span>
+      </a>
+
+ <a class="card" href="lab7.html">
+        <span class="kind">Lab 7</span>
+        <h3>DEVELOPING OF A TIMING DIAGRAM FOR A MOTOR DEPOT</h3>
+        <span class="more">Open →</span>
+      </a>
+
+
+    </div>
+  </section>
+
+
+  <!-- ================= WEB-technologies ================= -->
+  <section id="projects">
+    <div class="section-head">
+      <h2>WEB-technologies</h2>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="#">
+        <span class="kind">Project 1</span>
+        <h3>Colorful buttons</h3>
+        <span class="more">Open →</span>
+      </a>
+
+      <a class="card" href="#">
+        <span class="kind">Project 2</span>
+        <h3>Date</h3>
+        <span class="more">Open →</span>
+      </a>
+
+      <a class="card" href="#">
+        <span class="kind">Project 3</span>
+        <h3>Animals</h3>
+        <span class="more">Open →</span>
+      </a>
+
+      <a class="card" href="#">
+        <span class="kind">Project 4</span>
+        <h3>OOP</h3>
+        <span class="more">Open →</span>
+      </a>
+
+ <a class="card" href="#">
+        <span class="kind">Project 5</span>
+        <h3>Counting latecomers</h3>
+        <span class="more">Open →</span>
+      </a>
+
+ <a class="card" href="#">
+        <span class="kind">Project 6</span>
+        <h3>ToDo list</h3>
+        <span class="more">Open →</span>
+      </a>
+
+ <a class="card" href="#">
+        <span class="kind">Project 7</span>
+        <h3>WEB-T</h3>
+        <span class="more">Open →</span>
+      </a>
+
+ <a class="card" href="#">
+        <span class="kind">Project 8</span>
+        <h3>Server calculator</h3>
+        <span class="more">Open →</span>
+      </a>
+
+
+ <a class="card" href="#">
+        <span class="kind">Project 9</span>
+        <h3>Currency</h3>
+        <span class="more">Open →</span>
+      </a>
+
+
+    </div>
+  </section>
+
+
+</body>
+</html>

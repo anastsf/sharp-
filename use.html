@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>BPMN</title>
+  <style>
+    body { font-family: sans-serif; padding: 40px; background: #f7f5f0; color: #1f2937; max-width: 800px; margin: 0 auto; }
+    a.back-btn { display: inline-block; margin-bottom: 20px; color: #d97706; text-decoration: none; font-weight: bold; }
+    a.back-btn:hover { text-decoration: underline; }
+    img { max-width: 100%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.1); margin-top: 20px; }
+  </style>
+</head>
+<body>
+  
+  <a href="index.html" class="back-btn">← Back</a>
+
+
+  <h1>Use case</h1>
+  <img src="use.jpg" alt="use">
+ <img src="t1.jpg" alt="use">
+ <img src="t2.jpg" alt="use">
+  <p>Basic flow - review and analyze expenses:
+1. A customer makes a purchase at a store (Execution of a payment
+transaction);
+2. The information system processes data, including the MCC code
+(Transaction data processing);
+3. The system checks: «Is the category defined?»;
+a) If "Yes," the system saves the transaction to the database «Transaction
+history»;
+b) If "No," the system sends a push notification (Push notification to the client);
+c) The customer manually assigns a category (Manual category refinement);
+d) The system saves the rule to the database «Categorization rules» and the
+transaction in «Transaction history»;
+4. The customer opens the app INSNC (The client opens INSNC);
+5. The customer reviews the transactions and corrects them as needed
+(Viewing and adjusting categories);
+6. The system performs aggregation and calculates statistics (Data
+aggregation and statistical calculation);
+7. The system checks: «Are the limits exceeded?»;
+a) If "Yes," the system generates an alert about overspending (Formation of an
+alert about overspending);
+b) A customer service representative advises a customer on limits (Client
+consultation on limits);
+c) If "No" - the system generates an analytical dashboard (Formation of an
+analytical dashboard) and saves it to the database «Analytical dashboards»;
+8. The client analyzes the expense structure (Analysis of the structure of
+expenses);
+9. The system displays a final message: «The report has been generated and
+accepted by the client» (The report has been generated and accepted by the client.)
+The scenario is complete.</p>
+
+ 
+
+
+</body>
+</html>

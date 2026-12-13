@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>activity</title>
+  <style>
+    body { font-family: sans-serif; padding: 40px; background: #f7f5f0; color: #1f2937; max-width: 800px; margin: 0 auto; }
+    a.back-btn { display: inline-block; margin-bottom: 20px; color: #d97706; text-decoration: none; font-weight: bold; }
+    a.back-btn:hover { text-decoration: underline; }
+    img { max-width: 100%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.1); margin-top: 20px; }
+  </style>
+</head>
+<body>
+  
+  <a href="index.html" class="back-btn">← Back</a>
+
+
+  <h1>State diagram</h1>
+  <img src="s.jpg" alt="use">
+  <img src="s1.jpg" alt="use">
+  <img src="s2.jpg" alt="use">
+
+  <p>The process begins with the initialization of the transaction (state `Created`),
+after which the system transitions to the `Processing` state. Next, the system checks
+whether an expense category has been specified. If the category is unclear, the object
+transitions to the `Requires clarification` state, awaiting action from the customer.
+Once a category has been assigned (either automatically or manually), the
+transaction is saved to the database (`Saved to DB`).
+The system then checks the limits (`Limit exceeded?`). If the limit is exceeded,
+the transaction enters the `Limit exceeded` state, at which point the system sends an
+alert and assigns a support representative to assist the customer. After that (or if the
+limit was not exceeded), the system generates an analytical dashboard (`Report
+generated`).
+24
+The transaction lifecycle concludes with the transition to the final state
+`Report accepted`, which means that the client has reviewed the generated data and
+the expense monitoring process has been successfully completed.</p>
+
+ 
+
+
+</body>
+</html>

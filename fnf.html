@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Functional and non-functional diagrams</title>
+  <style>
+    body { font-family: sans-serif; padding: 40px; background: #f7f5f0; color: #1f2937; max-width: 800px; margin: 0 auto; }
+    a.back-btn { display: inline-block; margin-bottom: 20px; color: #d97706; text-decoration: none; font-weight: bold; }
+    a.back-btn:hover { text-decoration: underline; }
+    img { max-width: 100%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.1); margin-top: 20px; }
+  </style>
+</head>
+<body>
+  
+  <a href="index.html" class="back-btn">← Back</a>
+
+
+  <h1>Functional diagram</h1>
+  <img src="fun.jpg" alt=«Functional»>
+  <p>The diagram features a central element labeled “Personal expense tracking”,
+around which the system’s key functionalities are displayed:
+1. Transaction data processing: the system must accept incoming data
+regarding the customer's payment transactions (including the MCC code) and verify
+whether the category has been defined (Is the category defined?);
+2. Automatic categorization and saving: if a category is specified, the system
+must automatically save the transaction to the “Transaction history” database;
+3. Notification and manual adjustment: if the category is not specified, the
+system should send a push notification to the client, allowing the client to manually
+refine the category;
+4. Preserving categorization rules: system should save the category selected
+by the customer in the "Categorization rules" database so that it can be automatically
+applied to future transactions;
+5. Aggregation and calculation of statistics: based on data from "Transaction
+history" the system must aggregate the data and calculate statistical metrics for
+expenses (Data aggregation and statistical calculation);
+6. Limit control: the system must check whether the budget limits set by the
+client have been exceeded (Are the limits exceeded?);
+7. Generation of analytics and alerts: if limits are exceeded, the system
+generates an overspending alert (Formation of an alert about overspending). If limits
+are not exceeded, the system generates an analytical dashboard (Formation of an
+analytical dashboard) and saves it to the “Analytical dashboards” database.</p>
+
+ 
+
+ <h1>Non-functional diagram</h1>
+  <img src="nf.jpg" alt=«Functional»>
+  <p>The diagram includes the following main groups of requirements:
+1. Ease of use: the INSNC mobile app interface should be intuitive and allow
+users to easily view and adjust expense categories (Viewing and adjusting
+categories);
+2. A logical and intuitive interface: the system must provide a visually clear
+display of analytical dashboards, charts and the structure of expenses (Analysis of
+the structure of expenses);
+3. Multi-user access: the system must support millions of bank customers
+working simultaneously without any loss of performance;
+4. Customer data security: the system must ensure strict protection of personal
+and financial information in accordance with banking security standards;
+5. Operational availability: the system must operate correctly 24/7,
+minimizing errors and downtime during transaction processing;
+6. System performance: all key operations, MCC code processing, statistics
+aggregation and dashboard generation, must be performed quickly and in real time;
+7. System scalability: the system must support an increase in the number of
+categories and a growth in the number of users.</p>
+
+
+
+</body>
+</html>

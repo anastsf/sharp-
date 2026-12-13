@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>activity</title>
+  <style>
+    body { font-family: sans-serif; padding: 40px; background: #f7f5f0; color: #1f2937; max-width: 800px; margin: 0 auto; }
+    a.back-btn { display: inline-block; margin-bottom: 20px; color: #d97706; text-decoration: none; font-weight: bold; }
+    a.back-btn:hover { text-decoration: underline; }
+    img { max-width: 100%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.1); margin-top: 20px; }
+  </style>
+</head>
+<body>
+  
+  <a href="index.html" class="back-btn">← Back</a>
+
+
+  <h1>State machine diagram</h1>
+  <img src="sm1.jpg" alt="diagram">
+  <img src="sm2.jpg" alt="diagram">
+
+  <p>The process by which objects interact is as follows:
+1. Making a payment transaction;
+a) The client initiates the process by sending request 1: makePayment() to the
+Transaction subsystem;
+b) The Transaction subsystem transfers control to the system controller via
+message 1.1: transferData();
+2. Data processing and category determination;
+20a) To determine the type of expense, SystemController sends a request to
+MCC_Code: 1.1.1: getMccData();
+b) MCC_Code returns the category code in response message 1.1.2: mccCode;
+c) Next, SystemController checks for the presence of a categorization rule by
+calling CategorizationRule with request 2: checkRule();
+d) CategorizationRule returns the verification status with the message 2.1: status;
+3. Process branching (excerpt from alt 1 [Category not defined]);
+a) SystemController sends a Push notification to the client: 3: generatePush();
+b) The client performs a manual adjustment: 4: makeManualAdjustment();
+c) SystemController saves the new rule by calling CategorizationRule via 5:
+saveRule();
+d) If the category is specified from the start, this block is skipped;
+4. Storing and calculating statistics;
+a) After the categorization process is complete, SystemController saves the
+transaction to the history: 6: saveToHistory();
+b) The system performs an internal statistical calculation (Self-Message): 7:
+calculateStats();
+5. Checking limits and branching (excerpt from alt 2);
+a) SystemController calls BudgetLimit with request 8: checkLimit();
+b) BudgetLimit returns the result 8.1: isExceeded;
+c) Next, the second alternative block (Alt Fragment) is used:
+i. The top branch [Limit exceeded] (Лимит превышен): SystemController
+calls support staff member 9: triggerAlert(). The staff member advises
+the client: 10: consultClient();
+ii. The lower branch [Limit ok] (The limit is within the norm): no additional
+notifications are sent.
+6. Report generation and analysis;
+a) Regardless of whether the limit has been exceeded or not, SystemController
+creates an analytical dashboard in AnalyticalReport: 11: createDashboard();
+b) The client requests to view the report: 12: viewReport();
+c) AnalyticalReport returns visualized data to the client: 12.1: displayReport().</p>
+ 
+
+
+</body>
+</html>

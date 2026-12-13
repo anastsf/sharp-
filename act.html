@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>activity</title>
+  <style>
+    body { font-family: sans-serif; padding: 40px; background: #f7f5f0; color: #1f2937; max-width: 800px; margin: 0 auto; }
+    a.back-btn { display: inline-block; margin-bottom: 20px; color: #d97706; text-decoration: none; font-weight: bold; }
+    a.back-btn:hover { text-decoration: underline; }
+    img { max-width: 100%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.1); margin-top: 20px; }
+  </style>
+</head>
+<body>
+  
+  <a href="index.html" class="back-btn">← Back</a>
+
+
+  <h1>Activity diagram</h1>
+  <img src="act.jpg" alt="use">
+
+  <p>The diagram shows the involvement of three key roles, organized by
+swimlanes:
+1. Client - initiates the purchasing process, makes manual adjustments to
+categories, and analyzes the final expense structure;
+2. Support agent - triggered when the limits are exceeded to consult with the
+client;
+3. Information system - performs automatic data processing (MCC code),
+checks for category existence, stores transaction history and rules, aggregates
+statistics, and checks budget limits.
+The diagram clearly illustrates the process branching when checking the
+category ("Is category defined?") and when budget limits are exceeded ("Are limits
+exceeded?"). Using a Merge Node allows the automatic and manual transaction
+processing paths to be correctly combined into a single flow before the statistics
+calculation stage.</p>
+
+ 
+
+
+</body>
+</html>
